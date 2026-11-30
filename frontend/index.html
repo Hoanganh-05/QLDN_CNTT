@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laptop Shop</title>
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <!-- Trang chủ tạm để kiểm tra đăng nhập; giao diện thật thuộc task "Thiết kế homepage UI" -->
+  <div class="card">
+    <div class="brand">LAPTOP SHOP</div>
+    <h1 id="greeting">Xin chào!</h1>
+    <p id="info">Bạn chưa đăng nhập.</p>
+    <div id="actions">
+      <a href="login.html">Đăng nhập</a> · <a href="register.html">Đăng ký</a>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    (async () => {
+      if (!Auth.token()) return;
+      try {
+        const { user } = await api('/auth/me');
+        document.getElementById('greeting').textContent = `Xin chào, ${user.fullName}!`;
+        document.getElementById('info').textContent = `Email: ${user.email} · Vai trò: ${user.role}`;
+        document.getElementById('actions').innerHTML = '<button id="logout">Đăng xuất</button>';
+        document.getElementById('logout').onclick = () => { Auth.logout(); location.reload(); };
+      } catch {
+        Auth.logout();
+      }
+    })();
+  </script>
+</body>
+</html>
