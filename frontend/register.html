@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đăng ký – Laptop Shop</title>
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <form class="card" id="register-form" novalidate>
+    <div class="brand">LAPTOP SHOP</div>
+    <h1>Tạo tài khoản</h1>
+    <div class="alert" role="alert"></div>
+
+    <label for="fullName">Họ và tên</label>
+    <input id="fullName" name="fullName" autocomplete="name" required />
+    <div class="field-error" data-error-for="fullName"></div>
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required />
+    <div class="field-error" data-error-for="email"></div>
+
+    <label for="phone">Số điện thoại (không bắt buộc)</label>
+    <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="0912345678" />
+    <div class="field-error" data-error-for="phone"></div>
+
+    <label for="password">Mật khẩu</label>
+    <input id="password" name="password" type="password" autocomplete="new-password" required />
+    <div class="field-error" data-error-for="password"></div>
+
+    <label for="confirmPassword">Nhập lại mật khẩu</label>
+    <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required />
+    <div class="field-error" data-error-for="confirmPassword"></div>
+
+    <button type="submit">Đăng ký</button>
+    <p class="switch">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+  </form>
+
+  <script src="js/api.js"></script>
+  <script>
+    bindForm(document.getElementById('register-form'), async (values, alertEl) => {
+      const data = await api('/auth/register', { method: 'POST', body: values });
+      Auth.save(data.token, data.user);
+      alertEl.className = 'alert success';
+      alertEl.textContent = 'Đăng ký thành công! Đang chuyển về trang chủ...';
+      setTimeout(() => { location.href = 'index.html'; }, 800);
+    });
+  </script>
+</body>
+</html>
