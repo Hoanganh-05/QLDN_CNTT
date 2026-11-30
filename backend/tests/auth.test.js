@@ -42,11 +42,20 @@ test('SCRUM-67: báo lỗi khi dữ liệu không hợp lệ', async () => {
   }
 });
 
-test('SCRUM-67: token nhận khi đăng ký dùng được cho /me', async () => {
-  const reg = await request(app).post('/api/auth/register').send({ ...valid, email: 'vanb@gmail.com' });
-  const me = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${reg.body.token}`);
+test('SCRUM-68: đăng nhập đúng trả về token, dùng được cho /me', async () => {
+  const login = await request(app).post('/api/auth/login').send({ email: 'vana@gmail.com', password: 'matkhau123' });
+  assert.equal(login.status, 200);
+  const me = await request(app).get('/api/auth/me').set('Authorization', `Bearer ${login.body.token}`);
   assert.equal(me.status, 200);
-  assert.equal(me.body.user.email, 'vanb@gmail.com');
+  assert.equal(me.body.user.fullName, 'Nguyễn Văn A');
+});
+
+test('SCRUM-68: sai mật khẩu hoặc email không tồn tại đều trả cùng một lỗi 401', async () => {
+  const wrongPass = await request(app).post('/api/auth/login').send({ email: 'vana@gmail.com', password: 'sai12345' });
+  const noUser = await request(app).post('/api/auth/login').send({ email: 'khongco@gmail.com', password: 'sai12345' });
+  assert.equal(wrongPass.status, 401);
+  assert.equal(noUser.status, 401);
+  assert.equal(wrongPass.body.message, noUser.body.message);
 });
 
 test('/me từ chối khi thiếu hoặc sai token', async () => {
