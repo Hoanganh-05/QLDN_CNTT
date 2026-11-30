@@ -24,4 +24,15 @@ function validateRegister(body = {}) {
   return { errors, data: { fullName, email, phone: phone || null, password } };
 }
 
-module.exports = { validateRegister };
+function validateLogin(body = {}) {
+  const errors = {};
+  const email = clean(body.email).toLowerCase();
+  const password = typeof body.password === 'string' ? body.password : '';
+
+  if (!EMAIL_RE.test(email)) errors.email = 'Email không hợp lệ';
+  if (!password) errors.password = 'Vui lòng nhập mật khẩu';
+
+  return { errors, data: { email, password } };
+}
+
+module.exports = { validateRegister, validateLogin };

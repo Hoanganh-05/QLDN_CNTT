@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đăng nhập – Laptop Shop</title>
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <form class="card" id="login-form" novalidate>
+    <div class="brand">LAPTOP SHOP</div>
+    <h1>Đăng nhập</h1>
+    <div class="alert" role="alert"></div>
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required />
+    <div class="field-error" data-error-for="email"></div>
+
+    <label for="password">Mật khẩu</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required />
+    <div class="field-error" data-error-for="password"></div>
+
+    <button type="submit">Đăng nhập</button>
+    <p class="switch">Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></p>
+  </form>
+
+  <script src="js/api.js"></script>
+  <script>
+    bindForm(document.getElementById('login-form'), async (values) => {
+      const data = await api('/auth/login', { method: 'POST', body: values });
+      Auth.save(data.token, data.user);
+      location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
